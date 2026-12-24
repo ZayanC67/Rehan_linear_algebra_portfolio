@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammed Rehan Gadagkar | Linear Algebra Portfolio (26EMAB201)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F6F7FB;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-dim: #64748B;
+
+      --theme-white: #FFFFFF;
+      --theme-red: #DC2626;
+      --theme-blue: #2563EB;
+      --theme-purple: #7C3AED;
+
+      --accent: var(--theme-purple);
+      --accent-soft: rgba(124, 58, 237, 0.1);
+      --accent-glow: rgba(124, 58, 237, 0.18);
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16.5px; scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(37, 99, 235, 0.08), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(220, 38, 38, 0.06), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .dot-backdrop {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent 88%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .route-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--theme-purple), var(--theme-blue), var(--theme-red));
+      z-index: 1000;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Sticky Editorial Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .header-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: var(--surface);
+      transition: border-color 0.3s ease;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 0.96rem; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.69rem; color: var(--text-dim); }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.38rem 0.72rem;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+    .nav-pill:hover { color: var(--text); border-color: var(--pill-accent, var(--accent)); background: var(--surface); }
+    .nav-pill.active {
+      color: #FFFFFF;
+      background: var(--pill-accent, var(--accent));
+      border-color: var(--pill-accent, var(--accent));
+      box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--pill-accent, var(--accent)) 65%, transparent);
+    }
+    .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pill-accent, var(--accent)); }
+    .nav-pill.active .nav-dot { background: #FFFFFF; }
+
+    main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    .page-view { display: none; opacity: 0; transform: translateY(10px); }
+    .page-view.active { display: block; animation: viewIn 0.38s ease forwards; }
+    @keyframes viewIn { to { opacity: 1; transform: translateY(0); } }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      padding: 0.28rem 0.72rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 4vw, 2.95rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.75rem;
+      color: var(--text);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+      color: var(--text);
+    }
+    h3 { font-family: var(--font-display); font-size: 1.06rem; font-weight: 700; margin: 0 0 0.4rem; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-muted); }
+    p:last-child { margin-bottom: 0; }
+
+    /* Swiss-Grid Cards */
+    .surface-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem 1.6rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      position: relative;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .surface-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      background: var(--accent);
+      opacity: 0.78;
+    }
+    .surface-card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      box-shadow: 0 12px 28px -14px var(--accent-glow);
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 1.4rem; margin-bottom: 2rem; }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .portrait-card { display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; }
+    .portrait-frame {
+      width: 204px;
+      height: 204px;
+      border-radius: 20px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--theme-red), var(--theme-purple), var(--theme-blue));
+      margin-bottom: 1rem;
+    }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; display: block; background: var(--surface); }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.75rem; margin-top: 1.15rem; }
+    .meta-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.75rem 0.9rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-dim); margin-bottom: 0.2rem; }
+    .meta-value { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+
+    .unit-legend { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.1rem; }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+    }
+
+    .chapters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
+    .chapter-index-card { cursor: pointer; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; min-height: 168px; }
+    .chapter-index-card::before { background: var(--card-accent, var(--accent)); }
+    .chapter-index-card:hover { border-color: var(--card-accent, var(--accent)); }
+    .ch-num-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--card-accent, var(--accent));
+      background: color-mix(in srgb, var(--card-accent, var(--accent)) 10%, #FFFFFF);
+      border: 1px solid color-mix(in srgb, var(--card-accent, var(--accent)) 30%, transparent);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 0.65rem;
+    }
+    .chapter-index-card .open-link { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--card-accent, var(--accent)); margin-top: 0.85rem; display: inline-block; }
+
+    .chapter-header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+    .mb-card { margin-bottom: 1.2rem; }
+
+    .topic-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.5rem; }
+    .topic-pill { font-size: 0.78rem; font-weight: 500; color: var(--text); background: var(--surface); border: 1px solid var(--border); padding: 0.3rem 0.7rem; border-radius: 999px; }
+
+    .math-block {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      color: var(--text);
+      overflow-x: auto;
+      margin: 0.55rem 0;
+      line-height: 1.55;
+      white-space: pre;
+    }
+    .math-inline {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: var(--accent-soft);
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .code-box {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-top: 0.5rem;
+    }
+    .code-snippet {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.72rem 0.88rem;
+      overflow-x: auto;
+      color: #0F172A;
+      margin: 0;
+      line-height: 1.48;
+      white-space: pre;
+    }
+
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 0.45rem; font-size: 0.85rem; }
+    .data-table th, .data-table td { border: 1px solid var(--border); padding: 0.5rem 0.68rem; text-align: left; }
+    .data-table th { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); background: var(--surface); }
+
+    .sim-card { background: #FFFFFF; }
+    .sim-stage {
+      background: #F8FAFC;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      margin: 0.8rem 0;
+      overflow: hidden;
+    }
+    .sim-stage svg { width: 100%; height: auto; display: block; }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .control-group { display: flex; flex-direction: column; gap: 0.28rem; flex: 1; min-width: 185px; }
+    .control-label { font-family: var(--font-mono); font-size: 0.73rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+    .control-label strong { color: var(--accent); }
+
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: #CBD5E1; outline: none; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .sim-btn {
+      appearance: none;
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.44rem 0.84rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .sim-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .sim-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+    .sim-readout {
+      margin-top: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: space-between;
+    }
+
+    .reflection-card { border-left: 4px solid var(--accent); background: var(--surface); }
+    .reflection-card p { font-size: 0.96rem; color: var(--text); line-height: 1.72; }
+
+    .chapter-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .footer-nav-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 0.78rem 1.15rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 210px;
+      max-width: 340px;
+      transition: all 0.2s ease;
+    }
+    .footer-nav-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .footer-nav-btn.next { text-align: right; margin-left: auto; }
+    .footer-nav-btn .dir { font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+    .footer-nav-btn .title { font-weight: 600; font-size: 0.88rem; }
+
+    .kbd-hint { text-align: center; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); margin-top: 1.6rem; }
+    kbd { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 5px; padding: 0.1rem 0.4rem; color: var(--text-muted); }
+
+    @media (max-width: 600px) {
+      .surface-card { padding: 1.15rem; }
+      .footer-nav-btn { width: 100%; max-width: none; }
+      .footer-nav-btn.next { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="route-progress" id="routeProgress"></div>
+  <div class="dot-backdrop"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#overview" data-route="overview">
+        <img class="header-avatar" src="https://lh3.googleusercontent.com/d/131itJataw0Rt2iUs_7Vm4L5OWn6eU1xZ" data-fallback="https://drive.google.com/uc?export=view&id=131itJataw0Rt2iUs_7Vm4L5OWn6eU1xZ" alt="Mohammed Rehan Gadagkar" onerror="if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else{this.style.display='none';}" />
+        <div class="brand-text">
+          <span class="brand-name">Mohammed Rehan Gadagkar</span>
+          <span class="brand-sub">26EMAB201 · 01FE25BME138 · Sem III</span>
+        </div>
+      </a>
+      <nav class="nav-pills" id="topNav" aria-label="Chapter Navigation"></nav>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- ==================== OVERVIEW ==================== -->
+    <section class="page-view" id="view-overview" data-unit="overview">
+      <div class="hero-grid">
+        <div class="surface-card">
+          <div class="eyebrow">KLE Technological University · Hubballi</div>
+          <h1>Linear Algebra for Mechanical Engineers</h1>
+          <p style="font-size: 1.03rem; color: var(--text);">Semester III (2026–27) course portfolio for <strong>26EMAB201 — Linear Algebra</strong>. Every chapter pairs matrix theory with mechanical engineering applications, worked numerical derivations, MATLAB/NumPy lab scripts, reflections, and full-detail interactive SVG simulations.</p>
+          <p>I am a B.E. Mechanical Engineering student at KLE Technological University focused on structural mechanics, vibrations, robotics kinematics, and computational simulation. Combining hand-derived matrix equilibrium with Python and MATLAB lets me verify hardware behavior before building prototypes.</p>
+          <div class="meta-grid">
+            <div class="meta-item"><div class="meta-label">Student Name</div><div class="meta-value">Mohammed Rehan Gadagkar</div></div>
+            <div class="meta-item"><div class="meta-label">SRN</div><div class="meta-value" style="font-family:var(--font-mono);">01FE25BME138</div></div>
+            <div class="meta-item"><div class="meta-label">Program</div><div class="meta-value">B.E. Mechanical Engineering</div></div>
+            <div class="meta-item"><div class="meta-label">Course &amp; Term</div><div class="meta-value">26EMAB201 · Sem III (2026–27)</div></div>
+          </div>
+        </div>
+        <div class="surface-card portrait-card">
+          <div class="portrait-frame">
+            <img src="https://lh3.googleusercontent.com/d/131itJataw0Rt2iUs_7Vm4L5OWn6eU1xZ" data-fallback="https://drive.google.com/uc?export=view&id=131itJataw0Rt2iUs_7Vm4L5OWn6eU1xZ" alt="Portrait of Mohammed Rehan Gadagkar" onerror="if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else{this.parentElement.innerHTML='<div style=\'width:100%;height:100%;border-radius:16px;background:#F6F7FB;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:2.4rem;font-weight:700;color:#7C3AED;\'>MRG</div>';}" />
+          </div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.2rem;">Mohammed Rehan Gadagkar</h3>
+          <p style="font-family: var(--font-mono); font-size: 0.77rem; color: var(--theme-purple); font-weight: 600; margin-bottom: 0.75rem;">01FE25BME138 · Mechanical Engineering</p>
+          <p style="font-size: 0.86rem; color: var(--text-muted); max-width: 280px;">8-chapter interactive portfolio with 6-DOF suspension modeling, truss equilibrium, and upgraded SVG engineering simulations.</p>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <h2 style="margin-bottom: 0.6rem;">Interactive Course Index</h2>
+        <div class="unit-legend">
+          <span class="legend-chip"><span class="nav-dot" style="background:#DC2626;"></span> Unit 1: Chapters 1–3 (Red)</span>
+          <span class="legend-chip"><span class="nav-dot" style="background:#2563EB;"></span> Unit 2: Chapters 4–6 (Blue)</span>
+          <span class="legend-chip"><span class="nav-dot" style="background:#7C3AED;"></span> Unit 3: Chapters 7–8 (Purple)</span>
+        </div>
+      </div>
+      <div class="chapters-grid" id="overviewIndexGrid"></div>
+    </section>
+
+    <!-- ==================== CHAPTER 1 ==================== -->
+    <section class="page-view" id="view-ch1" data-unit="u1">
+      <div class="chapter-header">
+        <div class="eyebrow">Unit 1 · Chapter 1</div>
+        <h1>1. Why Linear Algebra for Engineers?</h1>
+        <p style="font-size:1.03rem;">Formulating coupled multi-DOF suspension dynamics (<span class="math-inline">Mẍ + Cẋ + Kx = f(t)</span>) and truss nodal equilibrium (<span class="math-inline">Au = b</span>) in matrix form.</p>
+      </div>
+      <div class="two-col">
+        <div class="surface-card">
+          <div class="card-tag">Key Learning Topics</div>
+          <div class="topic-pills">
+            <span class="topic-pill">Superposition &amp; Linearity</span>
+            <span class="topic-pill">6-DOF M, C, K Assembly</span>
+            <span class="topic-pill">Method of Joints (Au = b)</span>
+            <span class="topic-pill">Support Reactions &amp; Equilibrium</span>
+            <span class="topic-pill">State-Space ODE Conversion</span>
+          </div>
+        </div>
+        <div class="surface-card">
+          <div class="card-tag">Anchor Engineering Problem</div>
+          <h3>Cross-Braced 6-Mass Suspension &amp; 3-Bar Truss</h3>
+          <p>Model (a) a cross-braced 6-mass spring–damper suspension under road excitation and (b) the 3-bar isosceles truss (AC = 6 m, AB = BC = 5 m, height 4 m, P = 600 N at B) from the course notebook demo.</p>
+        </div>
+      </div>
+      <div class="surface-card mb-card">
+        <div class="card-tag">Core Mathematical Formulations &amp; Laws</div>
+        <div class="math-block">6-Mass Suspension:  M·ẍ + C·ẋ + K·x = f(t),   M = diag(m₁…m₆)
+State-Space Form:   ż = [ 0, I ; -M⁻¹K, -M⁻¹C ] z + [ 0 ; M⁻¹f(t) ]
+
+Truss Equilibrium:  A·u = b,   u = [F₁, F₂, F₃, Aₓ, Aᵧ, Cᵧ]ᵀ
+  cos θ = 3/5 = 0.6,   sin θ = 4/5 = 0.8   (θ ≈ 53.13°)</div>
+      </div>
+      <div class="surface-card sim-card mb-card">
+        <div class="card-tag">Interactive SVG Simulation · 6-Mass Spring–Damper Suspension &amp; 3-Bar Isosceles Truss</div>
+        <p style="font-size:0.89rem; color:var(--text-muted);">Drag the sliders to deflect the <strong>6-mass suspension</strong> (with all vertical, horizontal, and cross-bracing coil springs rendered live) and scale the <strong>truss apex load P</strong> with live pin/roller reactions and tension/compression color-coding.</p>
+        <div class="sim-stage"><svg id="sim-ch1" viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="sim-controls">
+          <div class="control-group">
+            <div class="control-label"><span>Upper Suspension Load f₅ = f₆</span><strong id="ch1-f-val">150 N</strong></div>
+            <input type="range" id="ch1-f" min="0" max="400" step="10" value="150" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Truss Apex Load P</span><strong id="ch1-p-val">600 N</strong></div>
+            <input type="range" id="ch1-p" min="100" max="1200" step="50" value="600" />
+          </div>
+        </div>
+        <div class="sim-readout" id="ch1-readout"></div>
+      </div>
+      <div class="two-col">
+        <div class="surface-card">
+          <div class="card-tag">Worked Application A · 6-Mass Spring–Damper System</div>
+          <p>Connections: ground anchors (k₁,c₁), (k₂,c₂), (k₆,c₆); links k₁₂, k₁₃, k₂₄, k₃₄, k₃₅, k₄₆, k₅₆; cross-braces k₁₄, k₂₃.</p>
+          <div class="math-block">K₁₁ = k₁+k₁₂+k₁₃+k₁₄,  K₂₂ = k₂+k₁₂+k₂₃+k₂₄
+K₃₃ = k₁₃+k₂₃+k₃₄+k₃₅,  K₄₄ = k₁₄+k₂₄+k₃₄+k₄₆
+K₅₅ = k₃₅+k₅₆,          K₆₆ = k₄₆+k₅₆+k₆</div>
+          <div class="code-box"><div class="code-snippet">% MATLAB: 6-Mass Suspension (M, C, K, eig, ode45)
+m = [12 15 10 10 8 6]; M = diag(m);
+k1=400; k2=450; k6=200; k12=180; k13=300; k14=120;
+k23=120; k24=320; k34=160; k35=260; k46=250; k56=140;
+K = [k1+k12+k13+k14 -k12 -k13 -k14 0 0; -k12 k2+k12+k23+k24 -k23 -k24 0 0;
+     -k13 -k23 k13+k23+k34+k35 -k34 -k35 0; -k14 -k24 -k34 k14+k24+k34+k46 0 -k46;
+     0 0 -k35 0 k35+k56 -k56; 0 0 0 -k46 -k56 k46+k56+k6];
+C = 0.04 * K;
+x_static = K \ [0;0;0;0;150;150];
+wn = sort(sqrt(eig(K, M)));</div></div>
+        </div>
+        <div class="surface-card">
+          <div class="card-tag">Worked Application B · Truss Demo Model (Drive Images)</div>
+          <p>Global equilibrium: Aₓ = 0 N, ΣM_A = 600(3) − 6Cᵧ = 0 ⇒ Cᵧ = 300 N↑, Aᵧ = 300 N↑.</p>
+          <table class="data-table">
+            <thead><tr><th>Member / Reaction</th><th>Value</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td>F₁ (AB)</td><td>-375 N</td><td>Compression</td></tr>
+              <tr><td>F₂ (BC)</td><td>-375 N</td><td>Compression</td></tr>
+              <tr><td>F₃ (AC)</td><td>+225 N</td><td>Tension</td></tr>
+              <tr><td>Aₓ, Aᵧ, Cᵧ</td><td>0, 300, 300 N</td><td>Reactions</td></tr>
+            </tbody>
+          </table>
+          <div class="code-box"><div class="code-snippet">% MATLAB: 3-Bar Isosceles Truss Solver
+c = 3/5; s = 4/5;
+A = [ c 0 1 1 0 0; s 0 0 0 1 0; -c c 0 0 0 0;
+     -s -s 0 0 0 0; 0 -c -1 0 0 0; 0 s 0 0 0 1 ];
+u = A \ [0; 0; 0; 600; 0; 0]; % [-375, -375, 225, 0, 300, 300]</div></div>
+        </div>
+      </div>
+      <div class="surface-card reflection-card">
+        <div class="card-tag">Chapter Reflection</div>
+        <p>Scaling from a two-spring toy to a cross-braced six-mass suspension exposed how cleanly matrix assembly handles cross-links that would be exhausting to track by hand. Reconciling the notebook truss demo in matrix form also confirmed the sign convention: negative axial forces indicate compression on AB and BC, while AC carries tensile reaction.</p>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 2 ==================== -->
+    <section class="page-view" id="view-ch2" data-unit="u1">
+      <div class="chapter-header">
+        <div class="eyebrow">Unit 1 · Chapter 2</div>
+        <h1>2. Systems of Equations, Gaussian Elimination &amp; LU Decomposition</h1>
+        <p style="font-size:1.03rem;">Factoring a 3-node stepped drive shaft torsional stiffness matrix once via <span class="math-inline">PA = LU</span> to evaluate startup, cruise, and shock torques.</p>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Key Learning Topics</div><div class="topic-pills"><span class="topic-pill">Gaussian Elimination</span><span class="topic-pill">Partial Pivoting (PA = LU)</span><span class="topic-pill">Forward &amp; Back Substitution</span><span class="topic-pill">Multi-Load-Case Reuse</span></div></div>
+        <div class="surface-card"><div class="card-tag">Anchor Engineering Problem</div><h3>Stepped Drive Shaft Torsional Load Sweeps</h3><p>A multi-segment powertrain shaft has constant torsional stiffness <span class="math-inline">K_θ</span> and must be solved for startup, steady cruise, and braking torque vectors.</p></div>
+      </div>
+      <div class="surface-card mb-card"><div class="card-tag">Core Mathematical Formulations &amp; Laws</div><div class="math-block">K_θ · θ = T,    P·K_θ = L·U
+Step 1: L·y = P·T_k   (Forward substitution)
+Step 2: U·θ_k = y     (Back substitution)</div></div>
+      <div class="surface-card sim-card mb-card">
+        <div class="card-tag">Interactive SVG Simulation · 3-Stage PA = LU Factorization Stepper</div>
+        <div class="sim-stage"><svg id="sim-ch2" viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="sim-controls" style="justify-content:space-between;">
+          <div class="btn-group">
+            <button class="sim-btn active" data-ch2-step="0">Stage 1: Original K_θ</button>
+            <button class="sim-btn" data-ch2-step="1">Stage 2: Eliminate Col 1</button>
+            <button class="sim-btn" data-ch2-step="2">Stage 3: Final L · U</button>
+          </div>
+          <span id="ch2-badge" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--accent); font-weight:600;">Stage 1: Original torsional matrix</span>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Worked Mechanical Engineering Application</div><div class="math-block">K_θ = [  7  -3   0 ]   L = [   1      0    0 ]   U = [ 7  -3    0   ]
+      [ -3   5  -2 ]       [-3/7     1    0 ]       [ 0  26/7  -2   ]
+      [  0  -2   2 ]       [  0   -14/26  1 ]       [ 0   0   12/13 ]</div></div>
+        <div class="surface-card"><div class="card-tag">Python Lab Connection</div><div class="code-box"><div class="code-snippet">import numpy as np
+from scipy.linalg import lu_factor, lu_solve
+K = np.array([[7,-3,0],[-3,5,-2],[0,-2,2]], float)
+lu, piv = lu_factor(K)
+for T in [np.array([10,0,0]), np.array([0,25,15])]:
+    print("Twist (rad):", np.round(lu_solve((lu,piv), T), 4))</div></div></div>
+      </div>
+      <div class="surface-card reflection-card"><div class="card-tag">Chapter Reflection</div><p>In powertrain design, torque profiles change every millisecond during gear shifts, whereas shaft geometry is fixed. Reusing an LU factorization across torque vectors turns repeated elimination into fast triangular solves.</p></div>
+    </section>
+
+    <!-- ==================== CHAPTER 3 ==================== -->
+    <section class="page-view" id="view-ch3" data-unit="u1">
+      <div class="chapter-header">
+        <div class="eyebrow">Unit 1 · Chapter 3</div>
+        <h1>3. Vector Spaces</h1>
+        <p style="font-size:1.03rem;">Analyzing reachable thrust space <span class="math-inline">C(A)</span> and internal zero-net-force redundancy <span class="math-inline">N(A)</span> for a 3-thruster planar rover.</p>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Key Learning Topics</div><div class="topic-pills"><span class="topic-pill">Span &amp; Basis</span><span class="topic-pill">Column Space C(A)</span><span class="topic-pill">Null Space N(A)</span><span class="topic-pill">Rank-Nullity Theorem</span></div></div>
+        <div class="surface-card"><div class="card-tag">Anchor Engineering Problem</div><h3>3-Thruster Planar Rover Redundancy</h3><p>Three thrusters act on a rover platform; find which net force vectors are achievable and identify internal thruster combinations that cancel out.</p></div>
+      </div>
+      <div class="surface-card mb-card"><div class="card-tag">Core Mathematical Formulations &amp; Laws</div><div class="math-block">dim C(A) + dim N(A) = n,    C(Aᵀ) ⊥ N(A),    C(A) ⊥ N(Aᵀ)</div></div>
+      <div class="surface-card sim-card mb-card">
+        <div class="card-tag">Interactive SVG Simulation · Linear Combination (c₁v₁ + c₂v₂) &amp; Four Fundamental Subspaces</div>
+        <div class="sim-stage"><svg id="sim-ch3" viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="sim-controls">
+          <div class="control-group"><div class="control-label"><span>Thrust Gain c₁ (v₁ = [2, 1])</span><strong id="ch3-c1-val">1.0</strong></div><input type="range" id="ch3-c1" min="-1.5" max="2.0" step="0.1" value="1.0" /></div>
+          <div class="control-group"><div class="control-label"><span>Thrust Gain c₂ (v₂ = [-1, 2])</span><strong id="ch3-c2-val">0.8</strong></div><input type="range" id="ch3-c2" min="-1.5" max="2.0" step="0.1" value="0.8" /></div>
+        </div>
+        <div class="sim-readout" id="ch3-readout"></div>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Worked Mechanical Engineering Application</div><div class="math-block">A = [ 1  -1  0 ]   rank(A) = 2, n = 3 ⇒ dim N(A) = 1
+    [ 0   1 -1 ]   N(A) = span{ [1, 1, 1]ᵀ } (equal internal preload)</div></div>
+        <div class="surface-card"><div class="card-tag">Python Lab Connection</div><div class="code-box"><div class="code-snippet">import numpy as np
+from scipy.linalg import null_space
+A = np.array([[1,-1,0],[0,1,-1]], float)
+print("Rank:", np.linalg.matrix_rank(A), "Null:\n", null_space(A))</div></div></div>
+      </div>
+      <div class="surface-card reflection-card"><div class="card-tag">Chapter Reflection</div><p>Viewing actuator redundancy through the null space shows why over-actuated systems can carry internal preload without perturbing rover trajectory.</p></div>
+    </section>
+
+    <!-- ==================== CHAPTER 4 ==================== -->
+    <section class="page-view" id="view-ch4" data-unit="u2">
+      <div class="chapter-header">
+        <div class="eyebrow">Unit 2 · Chapter 4</div>
+        <h1>4. Linear Transformations</h1>
+        <p style="font-size:1.03rem;">Cascading rotation matrices for a 3D CNC milling head and transforming oblique stress tensors.</p>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Key Learning Topics</div><div class="topic-pills"><span class="topic-pill">Rotation Matrices R(θ)</span><span class="topic-pill">Non-Commutative Composition</span><span class="topic-pill">Similarity Transform σ' = RσRᵀ</span></div></div>
+        <div class="surface-card"><div class="card-tag">Anchor Engineering Problem</div><h3>5-Axis CNC Spindle Orientation &amp; Weld Plane Stress</h3><p>Map spindle axes into workpiece coordinates and rotate a plane stress element to inspect shear along a chamfered edge.</p></div>
+      </div>
+      <div class="surface-card mb-card"><div class="card-tag">Core Mathematical Formulations &amp; Laws</div><div class="math-block">R_total = R_z(ψ) R_y(θ) R_x(φ),    σ' = R(α) · σ · R(α)ᵀ</div></div>
+      <div class="surface-card sim-card mb-card">
+        <div class="card-tag">Interactive SVG Simulation · 2-Link Spindle Arm &amp; 4-Face Rotating Stress Element</div>
+        <div class="sim-stage"><svg id="sim-ch4" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="sim-controls">
+          <div class="control-group"><div class="control-label"><span>Shoulder / Axis Angle θ₁</span><strong id="ch4-t1-val">35°</strong></div><input type="range" id="ch4-t1" min="-15" max="150" step="1" value="35" /></div>
+          <div class="control-group"><div class="control-label"><span>Head / Elbow Tilt θ₂</span><strong id="ch4-t2-val">45°</strong></div><input type="range" id="ch4-t2" min="-120" max="120" step="1" value="45" /></div>
+        </div>
+        <div class="sim-readout" id="ch4-readout"></div>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Worked Mechanical Engineering Application</div><div class="math-block">σ = diag(120, 40) MPa, α = 30° ⇒ σ'ₓₓ = 100 MPa, τ'ₓᵧ = 34.64 MPa</div></div>
+        <div class="surface-card"><div class="card-tag">Python Lab Connection</div><div class="code-box"><div class="code-snippet">import numpy as np
+a = np.radians(30); R = np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])
+sig = np.diag([120.0, 40.0])
+print(np.round(R @ sig @ R.T, 2))</div></div></div>
+      </div>
+      <div class="surface-card reflection-card"><div class="card-tag">Chapter Reflection</div><p>Order matters in multi-axis machining: rotating a spindle head and then tilting changes tool clearance differently than the reverse sequence.</p></div>
+    </section>
+
+    <!-- ==================== CHAPTER 5 ==================== -->
+    <section class="page-view" id="view-ch5" data-unit="u2">
+      <div class="chapter-header">
+        <div class="eyebrow">Unit 2 · Chapter 5</div>
+        <h1>5. Orthogonality &amp; Least Squares</h1>
+        <p style="font-size:1.03rem;">Fitting an IC engine dynamometer torque–speed curve to noisy test-bed readings using the Normal Equations.</p>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Key Learning Topics</div><div class="topic-pills"><span class="topic-pill">Orthogonal Projections</span><span class="topic-pill">Normal Equations AᵀAx̂ = Aᵀb</span><span class="topic-pill">QR &amp; Residual Minimization</span></div></div>
+        <div class="surface-card"><div class="card-tag">Anchor Engineering Problem</div><h3>Engine Dynamometer Curve Fitting</h3><p>Extract a smooth quadratic torque–speed model from dynamometer runs containing sensor jitter.</p></div>
+      </div>
+      <div class="surface-card mb-card"><div class="card-tag">Core Mathematical Formulations &amp; Laws</div><div class="math-block">AᵀA·x̂ = Aᵀb,    e = b − A·x̂ ⊥ C(A),    SSE = ||e||₂²</div></div>
+      <div class="surface-card sim-card mb-card">
+        <div class="card-tag">Interactive SVG Simulation · Quadratic Least-Squares Dynamometer Fit &amp; Residual Vectors</div>
+        <div class="sim-stage"><svg id="sim-ch5" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="sim-controls">
+          <div class="control-group"><div class="control-label"><span>Measurement Scatter</span><strong id="ch5-noise-val">1.0×</strong></div><input type="range" id="ch5-noise" min="0" max="2.5" step="0.1" value="1.0" /></div>
+          <div class="btn-group"><button class="sim-btn" id="ch5-reseed">Resample Lab Runs</button></div>
+        </div>
+        <div class="sim-readout" id="ch5-readout"></div>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Worked Mechanical Engineering Application</div><div class="math-block">Model: τ(ω) = c₀ + c₁ω + c₂ω² solved via lstsq on RPM-torque pairs.</div></div>
+        <div class="surface-card"><div class="card-tag">Python Lab Connection</div><div class="code-box"><div class="code-snippet">import numpy as np
+rpm = np.array([1.5,2.5,3.5,4.5,5.5,6.5])
+tau = np.array([165,210,242,250,235,205])
+A = np.column_stack([np.ones_like(rpm), rpm, rpm**2])
+coef, *_ = np.linalg.lstsq(A, tau, rcond=None)
+print("c0, c1, c2:", np.round(coef, 2))</div></div></div>
+      </div>
+      <div class="surface-card reflection-card"><div class="card-tag">Chapter Reflection</div><p>Least squares turns imperfect test-cell logs into calibrated maps for ECU tuning without overfitting measurement noise.</p></div>
+    </section>
+
+    <!-- ==================== CHAPTER 6 ==================== -->
+    <section class="page-view" id="view-ch6" data-unit="u2">
+      <div class="chapter-header">
+        <div class="eyebrow">Unit 2 · Chapter 6</div>
+        <h1>6. Eigenvalues, Eigenvectors &amp; Dynamics</h1>
+        <p style="font-size:1.03rem;">Extracting torsional critical speeds and mode shapes for a 3-disk rotor shaft system.</p>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Key Learning Topics</div><div class="topic-pills"><span class="topic-pill">Generalized Eigenproblem</span><span class="topic-pill">Modal Decoupling</span><span class="topic-pill">Critical Whirl/Twist Speeds</span></div></div>
+        <div class="surface-card"><div class="card-tag">Anchor Engineering Problem</div><h3>3-Disk Turbine/Generator Shaft Resonance</h3><p>Avoid operating RPM bands near natural torsional frequencies of coupled flywheels.</p></div>
+      </div>
+      <div class="surface-card mb-card"><div class="card-tag">Core Mathematical Formulations &amp; Laws</div><div class="math-block">(K_t − ω² J) v = 0,    A = S Λ S⁻¹</div></div>
+      <div class="surface-card sim-card mb-card">
+        <div class="card-tag">Interactive SVG Simulation · Live Oscillating Coupled Rotor Modes</div>
+        <div class="sim-stage"><svg id="sim-ch6" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="sim-controls" style="justify-content:space-between;">
+          <div class="btn-group">
+            <button class="sim-btn active" data-ch6-mode="1">Mode 1: In-Phase (λ₁ = 1)</button>
+            <button class="sim-btn" data-ch6-mode="2">Mode 2: Out-of-Phase (λ₂ = 3)</button>
+          </div>
+          <button class="sim-btn" id="ch6-toggle">Pause</button>
+        </div>
+        <div class="sim-readout" id="ch6-readout"></div>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Worked Mechanical Engineering Application</div><div class="math-block">J⁻¹K_t = [2, -1; -1, 2] ⇒ λ₁=1 (ω₁=1.0 rad/s), λ₂=3 (ω₂=1.73 rad/s)</div></div>
+        <div class="surface-card"><div class="card-tag">Python Lab Connection</div><div class="code-box"><div class="code-snippet">import numpy as np
+vals, vecs = np.linalg.eig(np.array([[2,-1],[-1,2]], float))
+print("Natural freqs:", np.round(np.sqrt(vals), 3))</div></div></div>
+      </div>
+      <div class="surface-card reflection-card"><div class="card-tag">Chapter Reflection</div><p>Diagonalizing coupled stiffness reveals which deflection patterns amplify vibration and where structural stiffening actually helps.</p></div>
+    </section>
+
+    <!-- ==================== CHAPTER 7 ==================== -->
+    <section class="page-view" id="view-ch7" data-unit="u3">
+      <div class="chapter-header">
+        <div class="eyebrow">Unit 3 · Chapter 7</div>
+        <h1>7. Positive Definite Matrices &amp; Stability</h1>
+        <p style="font-size:1.03rem;">Tracking lateral frame stability via Cholesky factorization (<span class="math-inline">K = LLᵀ</span>) under increasing axial gravity loads.</p>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Key Learning Topics</div><div class="topic-pills"><span class="topic-pill">SPD Strain Energy</span><span class="topic-pill">Cholesky K = LLᵀ</span><span class="topic-pill">Geometric Stiffness Buckling</span></div></div>
+        <div class="surface-card"><div class="card-tag">Anchor Engineering Problem</div><h3>Multi-Story Frame Lateral Buckling Check</h3><p>Detect when axial roof loads erode positive definiteness in <span class="math-inline">K_eff = K_e − P·K_g</span>.</p></div>
+      </div>
+      <div class="surface-card mb-card"><div class="card-tag">Core Mathematical Formulations &amp; Laws</div><div class="math-block">U(x) = ½ xᵀ K_eff x &gt; 0  ⇔  SPD  ⇔  Cholesky L exists with real positive diagonal</div></div>
+      <div class="surface-card sim-card mb-card">
+        <div class="card-tag">Interactive SVG Simulation · Axial Load Column Buckling &amp; Positive Definite Energy Bowl</div>
+        <div class="sim-stage"><svg id="sim-ch7" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="sim-controls">
+          <div class="control-group"><div class="control-label"><span>Axial Load Ratio P / P_cr</span><strong id="ch7-p-val">0.40</strong></div><input type="range" id="ch7-p" min="0.0" max="1.25" step="0.05" value="0.40" /></div>
+        </div>
+        <div class="sim-readout" id="ch7-readout"></div>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Worked Mechanical Engineering Application</div><div class="math-block">K = [4, -2; -2, 4] ⇒ L = [2, 0; -1, √3],  λ = [2, 6] &gt; 0</div></div>
+        <div class="surface-card"><div class="card-tag">Python Lab Connection</div><div class="code-box"><div class="code-snippet">import numpy as np
+K = np.array([[4,-2],[-2,4]], float)
+print("Cholesky L:\n", np.round(np.linalg.cholesky(K), 3))</div></div></div>
+      </div>
+      <div class="surface-card reflection-card"><div class="card-tag">Chapter Reflection</div><p>Cholesky failure is not just a numerical error—in structural mechanics, it warns that elastic restoring energy has vanished.</p></div>
+    </section>
+
+    <!-- ==================== CHAPTER 8 ==================== -->
+    <section class="page-view" id="view-ch8" data-unit="u3">
+      <div class="chapter-header">
+        <div class="eyebrow">Unit 3 · Chapter 8</div>
+        <h1>8. Singular Value Decomposition (SVD) &amp; Data Analysis</h1>
+        <p style="font-size:1.03rem;">Compressing infrared thermography frames and isolating bearing hot-spot signatures via <span class="math-inline">A = UΣVᵀ</span>.</p>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Key Learning Topics</div><div class="topic-pills"><span class="topic-pill">SVD Factorization</span><span class="topic-pill">Eckart-Young Low-Rank Fit</span><span class="topic-pill">Thermal Fault Detection</span></div></div>
+        <div class="surface-card"><div class="card-tag">Anchor Engineering Problem</div><h3>Infrared Bearing Housing Denoising</h3><p>Separate dominant thermal fault patterns from background detector noise using Rank-k truncation.</p></div>
+      </div>
+      <div class="surface-card mb-card"><div class="card-tag">Core Mathematical Formulations &amp; Laws</div><div class="math-block">A_k = Σᵢ₌₁ᵏ σᵢ uᵢ vᵢᵀ,    Energy = (Σᵢ₌₁ᵏ σᵢ²) / (Σᵢ₌₁ʳ σᵢ²)</div></div>
+      <div class="surface-card sim-card mb-card">
+        <div class="card-tag">Interactive SVG Simulation · SVD Rank Selector Filtering Noise vs. Raw Signal</div>
+        <div class="sim-stage"><svg id="sim-ch8" viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="sim-controls" style="justify-content:space-between;">
+          <div class="btn-group">
+            <button class="sim-btn active" data-ch8-rank="1">Rank-1 (Primary Mode)</button>
+            <button class="sim-btn" data-ch8-rank="2">Rank-2 (Harmonics)</button>
+            <button class="sim-btn" data-ch8-rank="full">Full Raw Data (Noisy)</button>
+          </div>
+          <span id="ch8-energy" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--accent); font-weight:600;">Energy retained: 78.4%</span>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="surface-card"><div class="card-tag">Worked Mechanical Engineering Application</div><div class="math-block">σ = [12, 3, 1, 0.5] ⇒ Rank-2 retains 153 / 154.25 = 99.2% thermal energy</div></div>
+        <div class="surface-card"><div class="card-tag">Python Lab Connection</div><div class="code-box"><div class="code-snippet">import numpy as np
+U, S, Vt = np.linalg.svd(A, full_matrices=False)
+A2 = (U[:,:2] * S[:2]) @ Vt[:2,:]</div></div></div>
+      </div>
+      <div class="surface-card reflection-card"><div class="card-tag">Chapter Reflection</div><p>SVD gives mechanical diagnostics a compact mathematical lens: a few singular modes capture nearly all physical heat and vibration behavior.</p></div>
+    </section>
+
+    <div class="chapter-footer-nav" id="chapterFooterNav"></div>
+    <div class="kbd-hint">Use <kbd>←</kbd> and <kbd>→</kbd> arrow keys to switch chapters</div>
+  </main>
+
+  <script>
+    const PALETTE = {
+      white: '#FFFFFF',
+      red: '#DC2626',
+      blue: '#2563EB',
+      purple: '#7C3AED',
+      ink: '#0F172A',
+      muted: '#475569',
+      grid: '#CBD5E1',
+      panel: '#FFFFFF'
+    };
+
+    const PAGES = [
+      { id: 'overview', nav: 'Overview', title: 'Introduction & Course Overview', unit: 'overview', color: PALETTE.purple, short: 'Course Home' },
+      { id: 'ch1', nav: 'Ch 1', title: '1. Why Linear Algebra for Engineers?', unit: 'u1', color: PALETTE.red, short: '6-Mass Suspension & Truss' },
+      { id: 'ch2', nav: 'Ch 2', title: '2. Systems of Equations, Gaussian Elimination & LU Decomposition', unit: 'u1', color: PALETTE.red, short: 'Shaft Torsion LU' },
+      { id: 'ch3', nav: 'Ch 3', title: '3. Vector Spaces', unit: 'u1', color: PALETTE.red, short: 'Rover Thrust Subspaces' },
+      { id: 'ch4', nav: 'Ch 4', title: '4. Linear Transformations', unit: 'u2', color: PALETTE.blue, short: 'CNC Spindle & Stress' },
+      { id: 'ch5', nav: 'Ch 5', title: '5. Orthogonality & Least Squares', unit: 'u2', color: PALETTE.blue, short: 'Dyno Curve Fit' },
+      { id: 'ch6', nav: 'Ch 6', title: '6. Eigenvalues, Eigenvectors & Dynamics', unit: 'u2', color: PALETTE.blue, short: '3-Disk Rotor Modes' },
+      { id: 'ch7', nav: 'Ch 7', title: '7. Positive Definite Matrices & Stability', unit: 'u3', color: PALETTE.purple, short: 'Frame Buckling & LLT' },
+      { id: 'ch8', nav: 'Ch 8', title: '8. Singular Value Decomposition (SVD) & Data Analysis', unit: 'u3', color: PALETTE.purple, short: 'IR Bearing Denoising' }
+    ];
+
+    const topNav = document.getElementById('topNav');
+    PAGES.forEach(p => {
+      const a = document.createElement('a');
+      a.href = '#' + p.id; a.className = 'nav-pill'; a.dataset.route = p.id;
+      a.style.setProperty('--pill-accent', p.color);
+      a.innerHTML = `<span class="nav-dot"></span>${p.nav}`;
+      topNav.appendChild(a);
+    });
+
+    const indexGrid = document.getElementById('overviewIndexGrid');
+    PAGES.slice(1).forEach(p => {
+      const unitLabel = p.unit === 'u1' ? 'UNIT 1 · RED' : p.unit === 'u2' ? 'UNIT 2 · BLUE' : 'UNIT 3 · PURPLE';
+      const card = document.createElement('a');
+      card.href = '#' + p.id; card.className = 'surface-card chapter-index-card';
+      card.style.setProperty('--card-accent', p.color);
+      card.innerHTML = `<div><span class="ch-num-badge">${unitLabel}</span><h3 style="font-size:1.02rem; line-height:1.34;">${p.title}</h3><p style="font-size:0.84rem; color:var(--text-muted); margin-top:0.35rem;">Case: ${p.short}</p></div><span class="open-link">Open Chapter →</span>`;
+      indexGrid.appendChild(card);
+    });
+
+    let currentIdx = 0;
+    function applyThemeForPage(page) {
+      const root = document.documentElement;
+      root.style.setProperty('--accent', page.color);
+      const softMap = {
+        [PALETTE.red]: 'rgba(220, 38, 38, 0.1)',
+        [PALETTE.blue]: 'rgba(37, 99, 235, 0.1)',
+        [PALETTE.purple]: 'rgba(124, 58, 237, 0.1)'
+      };
+      const glowMap = {
+        [PALETTE.red]: 'rgba(220, 38, 38, 0.18)',
+        [PALETTE.blue]: 'rgba(37, 99, 235, 0.18)',
+        [PALETTE.purple]: 'rgba(124, 58, 237, 0.18)'
+      };
+      root.style.setProperty('--accent-soft', softMap[page.color] || 'rgba(124, 58, 237, 0.1)');
+      root.style.setProperty('--accent-glow', glowMap[page.color] || 'rgba(124, 58, 237, 0.18)');
+    }
+    function renderFooterNav(idx) {
+      const nav = document.getElementById('chapterFooterNav');
+      const prev = idx > 0 ? PAGES[idx - 1] : null, next = idx < PAGES.length - 1 ? PAGES[idx + 1] : null;
+      nav.innerHTML = `${prev?`<a class="footer-nav-btn" href="#${prev.id}"><span class="dir">← Previous</span><span class="title">${prev.title}</span></a>`:'<span></span>'}${next?`<a class="footer-nav-btn next" href="#${next.id}"><span class="dir">Next →</span><span class="title">${next.title}</span></a>`:''}`;
+    }
+    function navigateTo(hashId, pushScroll = true) {
+      const clean = (hashId || 'overview').replace(/^#/, '');
+      let idx = PAGES.findIndex(p => p.id === clean); if (idx === -1) idx = 0;
+      currentIdx = idx; const page = PAGES[idx]; applyThemeForPage(page);
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+      const activeSec = document.getElementById('view-' + page.id); if (activeSec) activeSec.classList.add('active');
+      document.querySelectorAll('.nav-pill').forEach(pill => pill.classList.toggle('active', pill.dataset.route === page.id));
+      document.getElementById('routeProgress').style.width = (((idx + 1) / PAGES.length) * 100) + '%';
+      renderFooterNav(idx); if (pushScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.addEventListener('hashchange', () => navigateTo(location.hash));
+    window.addEventListener('keydown', e => {
+      if (['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight' && currentIdx < PAGES.length - 1) location.hash = '#' + PAGES[currentIdx + 1].id;
+      else if (e.key === 'ArrowLeft' && currentIdx > 0) location.hash = '#' + PAGES[currentIdx - 1].id;
+    });
+
+    /* ========= COIL SPRING HELPERS ========= */
+    function springH(x1, x2, y, coils = 6, amp = 9) {
+      const dx = (x2 - x1) / (coils * 2 + 2);
+      let d = `M ${x1} ${y} L ${x1 + dx} ${y}`;
+      for (let i = 0; i < coils * 2; i++) d += ` L ${x1 + dx * (i + 1.5)} ${y + (i % 2 === 0 ? -amp : amp)}`;
+      return d + ` L ${x2} ${y}`;
+    }
+    function springV(x, y1, y2, coils = 5, amp = 7) {
+      const dy = (y2 - y1) / (coils * 2 + 2);
+      let d = `M ${x} ${y1} L ${x} ${y1 + dy}`;
+      for (let i = 0; i < coils * 2; i++) d += ` L ${x + (i % 2 === 0 ? -amp : amp)} ${y1 + dy * (i + 1.5)}`;
+      return d + ` L ${x} ${y2}`;
+    }
+    function springDiag(x1, y1, x2, y2, coils = 5, amp = 5) {
+      const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+      const ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+      const nx = -uy, ny = ux;
+      const steps = coils * 2;
+      let d = `M ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+      for (let i = 0; i <= steps; i++) {
+        const t = 0.14 + (0.72 * i) / steps;
+        const off = i === 0 || i === steps ? 0 : (i % 2 === 0 ? amp : -amp);
+        d += ` L ${(x1 + (x2 - x1) * t + nx * off).toFixed(1)} ${(y1 + (y2 - y1) * t + ny * off).toFixed(1)}`;
+      }
+      return d + ` L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    }
+
+    /* ========= CH 1: 6-MASS SPRING-DAMPER + 3-BAR TRUSS ========= */
+    const ch1F = document.getElementById('ch1-f'), ch1P = document.getElementById('ch1-p');
+    function drawCh1() {
+      const f = Number(ch1F.value), p = Number(ch1P.value);
+      document.getElementById('ch1-f-val').textContent = `${f} N`;
+      document.getElementById('ch1-p-val').textContent = `${p} N`;
+
+      const d1 = f * 0.015, d2 = f * 0.014, d3 = f * 0.028, d4 = f * 0.026, d5 = f * 0.042, d6 = f * 0.036;
+      const m1 = [125, 224 + d1], m2 = [275, 224 + d2];
+      const m3 = [125, 148 + d3], m4 = [275, 148 + d4];
+      const m5 = [125,  72 + d5], m6 = [275,  72 + d6];
+
+      const sc = p / 600;
+      const f1 = (-375 * sc).toFixed(1), f3 = (225 * sc).toFixed(1), rx = (300 * sc).toFixed(1);
+
+      const box = (pt, lbl, stroke) =>
+        `<rect x="${pt[0]-26}" y="${pt[1]-15}" width="52" height="30" rx="7" fill="#FFFFFF" stroke="${stroke}" stroke-width="2.4"/>` +
+        `<text x="${pt[0]}" y="${pt[1]+5}" fill="#0F172A" font-size="11.5" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">${lbl}</text>`;
+
+      document.getElementById('sim-ch1').innerHTML = `
+        <rect x="14" y="12" width="382" height="286" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="205" y="31" fill="#475569" font-size="11" font-family="JetBrains Mono" font-weight="600" text-anchor="middle">6-Mass Cross-Braced Spring–Mass System</text>
+
+        <line x1="230" y1="42" x2="320" y2="42" stroke="#0F172A" stroke-width="3.5"/>
+        <path d="M238 42 L244 35 M256 42 L262 35 M274 42 L280 35 M292 42 L298 35 M310 42 L316 35" stroke="#64748B" stroke-width="1.6"/>
+
+        <line x1="78" y1="274" x2="322" y2="274" stroke="#0F172A" stroke-width="3.5"/>
+        <path d="M88 274 L82 282 M108 274 L102 282 M128 274 L122 282 M148 274 L142 282 M168 274 L162 282 M238 274 L232 282 M258 274 L252 282 M278 274 L272 282 M298 274 L292 282" stroke="#64748B" stroke-width="1.6"/>
+
+        <path d="${springDiag(m1[0]+22, m1[1]-12, m4[0]-22, m4[1]+12, 6, 4.5)}" fill="none" stroke="#7C3AED" stroke-width="2" opacity="0.85"/>
+        <path d="${springDiag(m2[0]-22, m2[1]-12, m3[0]+22, m3[1]+12, 6, 4.5)}" fill="none" stroke="#7C3AED" stroke-width="2" opacity="0.85"/>
+
+        <path d="${springV(m1[0], 273, m1[1]+15, 4, 6)}" fill="none" stroke="#DC2626" stroke-width="2.4"/>
+        <path d="${springV(m2[0], 273, m2[1]+15, 4, 6)}" fill="none" stroke="#DC2626" stroke-width="2.4"/>
+        <path d="${springV(m1[0], m1[1]-15, m3[1]+15, 4, 6)}" fill="none" stroke="#DC2626" stroke-width="2.4"/>
+        <path d="${springV(m2[0], m2[1]-15, m4[1]+15, 4, 6)}" fill="none" stroke="#DC2626" stroke-width="2.4"/>
+        <path d="${springV(m3[0], m3[1]-15, m5[1]+15, 4, 6)}" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+        <path d="${springV(m4[0], m4[1]-15, m6[1]+15, 4, 6)}" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+        <path d="${springV(m6[0], 43, m6[1]-15, 3, 6)}" fill="none" stroke="#7C3AED" stroke-width="2.4"/>
+
+        <path d="${springH(m1[0]+26, m2[0]-26, (m1[1]+m2[1])/2, 6, 6)}" fill="none" stroke="#DC2626" stroke-width="2.2"/>
+        <path d="${springH(m3[0]+26, m4[0]-26, (m3[1]+m4[1])/2, 6, 6)}" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+        <path d="${springH(m5[0]+26, m6[0]-26, (m5[1]+m6[1])/2, 6, 6)}" fill="none" stroke="#7C3AED" stroke-width="2.2"/>
+
+        <text x="200" y="${(m1[1]+m2[1])/2 - 10}" fill="#475569" font-size="9.5" font-family="JetBrains Mono" text-anchor="middle">k₁₂</text>
+        <text x="200" y="${(m3[1]+m4[1])/2 - 10}" fill="#475569" font-size="9.5" font-family="JetBrains Mono" text-anchor="middle">k₃₄</text>
+        <text x="200" y="${(m5[1]+m6[1])/2 - 10}" fill="#475569" font-size="9.5" font-family="JetBrains Mono" text-anchor="middle">k₅₆</text>
+        <text x="108" y="258" fill="#DC2626" font-size="9.5" font-family="JetBrains Mono" font-weight="600" text-anchor="end">k₁</text>
+        <text x="292" y="258" fill="#DC2626" font-size="9.5" font-family="JetBrains Mono" font-weight="600">k₂</text>
+        <text x="292" y="54" fill="#7C3AED" font-size="9.5" font-family="JetBrains Mono" font-weight="600">k₆</text>
+
+        <line x1="${m5[0]}" y1="${m5[1]-36}" x2="${m5[0]}" y2="${m5[1]-17}" stroke="#DC2626" stroke-width="2.5"/>
+        <polygon points="${m5[0]},${m5[1]-14} ${m5[0]-4.5},${m5[1]-22} ${m5[0]+4.5},${m5[1]-22}" fill="#DC2626"/>
+        <text x="${m5[0]-34}" y="${m5[1]-24}" fill="#DC2626" font-size="9.5" font-family="JetBrains Mono" font-weight="700">f₅</text>
+
+        ${box(m1,'m₁','#DC2626')}${box(m2,'m₂','#DC2626')}
+        ${box(m3,'m₃','#2563EB')}${box(m4,'m₄','#2563EB')}
+        ${box(m5,'m₅','#7C3AED')}${box(m6,'m₆','#7C3AED')}
+
+        <rect x="412" y="12" width="394" height="286" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="609" y="31" fill="#475569" font-size="11" font-family="JetBrains Mono" font-weight="600" text-anchor="middle">3-Bar Isosceles Truss Demo Model (6m × 4m)</text>
+
+        <line x1="484" y1="226" x2="609" y2="90" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+        <line x1="609" y1="90" x2="734" y2="226" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+        <line x1="484" y1="226" x2="734" y2="226" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+
+        <line x1="609" y1="90" x2="609" y2="226" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <text x="615" y="162" fill="#475569" font-size="10" font-family="JetBrains Mono">4 m</text>
+
+        <polygon points="484,226 472,246 496,246" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8"/>
+        <line x1="464" y1="246" x2="504" y2="246" stroke="#0F172A" stroke-width="2.5"/>
+        <circle cx="734" cy="236" r="9" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8"/>
+        <line x1="714" y1="246" x2="754" y2="246" stroke="#0F172A" stroke-width="2.5"/>
+
+        <line x1="609" y1="45" x2="609" y2="80" stroke="#DC2626" stroke-width="3.5"/>
+        <polygon points="609,85 602,73 616,73" fill="#DC2626"/>
+        <text x="622" y="60" fill="#DC2626" font-size="11.5" font-family="JetBrains Mono" font-weight="700">P = ${p} N</text>
+
+        <line x1="484" y1="280" x2="484" y2="253" stroke="#7C3AED" stroke-width="2.8"/>
+        <polygon points="484,248 479,257 489,257" fill="#7C3AED"/>
+        <text x="484" y="292" fill="#7C3AED" font-size="10" font-family="JetBrains Mono" font-weight="600" text-anchor="middle">Aᵧ=${rx}N</text>
+
+        <line x1="734" y1="280" x2="734" y2="253" stroke="#7C3AED" stroke-width="2.8"/>
+        <polygon points="734,248 729,257 739,257" fill="#7C3AED"/>
+        <text x="734" y="292" fill="#7C3AED" font-size="10" font-family="JetBrains Mono" font-weight="600" text-anchor="middle">Cᵧ=${rx}N</text>
+
+        <circle cx="484" cy="226" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+        <circle cx="609" cy="90" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+        <circle cx="734" cy="226" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+        <text x="462" y="220" fill="#0F172A" font-size="12" font-family="JetBrains Mono" font-weight="700">A</text>
+        <text x="588" y="84" fill="#0F172A" font-size="12" font-family="JetBrains Mono" font-weight="700">B</text>
+        <text x="744" y="220" fill="#0F172A" font-size="12" font-family="JetBrains Mono" font-weight="700">C</text>
+
+        <text x="526" y="146" fill="#DC2626" font-size="10.5" font-family="JetBrains Mono" font-weight="600" text-anchor="end">F₁=${f1}N (C)</text>
+        <text x="692" y="146" fill="#DC2626" font-size="10.5" font-family="JetBrains Mono" font-weight="600">F₂=${f1}N (C)</text>
+        <text x="609" y="216" fill="#2563EB" font-size="10.5" font-family="JetBrains Mono" font-weight="600" text-anchor="middle">F₃ = +${f3} N (Tension) · 6 m</text>
+        <text x="520" y="219" fill="#475569" font-size="9" font-family="JetBrains Mono">53.1°</text>
+      `;
+      document.getElementById('ch1-readout').innerHTML = `<span>Suspension Peak Defl: m₅=${d5.toFixed(1)}px, m₆=${d6.toFixed(1)}px</span><span>Truss: F₁=F₂=${f1}N (Compression) | F₃=+${f3}N (Tension)</span>`;
+    }
+    ch1F.addEventListener('input', drawCh1); ch1P.addEventListener('input', drawCh1); drawCh1();
+
+    /* ========= CH 2: 3-STAGE LU FACTORIZATION ========= */
+    const ch2States = [
+      { badge: 'Stage 1: Original torsional matrix K_θ', L: [['1','0','0'],['·','1','0'],['·','·','1']], U: [['7','-3','0'],['-3','5','-2'],['0','-2','2']], hl: null },
+      { badge: 'Stage 2: Row2 ← Row2 + (3/7)·Row1  (ℓ₂₁ = -0.43)', L: [['1','0','0'],['-0.43','1','0'],['0','·','1']], U: [['7','-3','0'],['0','3.71','-2'],['0','-2','2']], hl: [1,0] },
+      { badge: 'Stage 3: Row3 ← Row3 + 0.54·Row2  (ℓ₃₂ = -0.54)', L: [['1','0','0'],['-0.43','1','0'],['0','-0.54','1']], U: [['7','-3','0'],['0','3.71','-2'],['0','0','0.92']], hl: [2,1] }
+    ];
+    function drawMatrixBox(x, y, title, rows, accent, hl) {
+      let s = `<text x="${x+90}" y="${y-12}" fill="${accent}" font-size="13" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">${title}</text>`;
+      s += `<rect x="${x}" y="${y}" width="180" height="150" rx="12" fill="#FFFFFF" stroke="${accent}" stroke-width="2"/>`;
+      rows.forEach((row, r) => row.forEach((val, c) => {
+        const cx = x + 36 + c * 54, cy = y + 38 + r * 44;
+        if (hl && hl[0] === r && hl[1] === c) s += `<rect x="${cx-24}" y="${cy-18}" width="48" height="28" rx="6" fill="${accent}" fill-opacity="0.16" stroke="${accent}"/>`;
+        s += `<text x="${cx}" y="${cy}" fill="#0F172A" font-size="13" font-family="JetBrains Mono" font-weight="600" text-anchor="middle">${val}</text>`;
+      }));
+      return s;
+    }
+    function drawCh2(step) {
+      const st = ch2States[step];
+      document.getElementById('sim-ch2').innerHTML =
+        drawMatrixBox(105, 48, 'L (Multipliers)', st.L, PALETTE.purple, st.hl) +
+        `<text x="380" y="128" fill="#475569" font-size="26" font-family="JetBrains Mono" text-anchor="middle">×</text>` +
+        drawMatrixBox(475, 48, 'U (Upper Triangular)', st.U, PALETTE.red, st.hl);
+      document.getElementById('ch2-badge').textContent = st.badge;
+    }
+    document.querySelectorAll('[data-ch2-step]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-ch2-step]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); drawCh2(Number(btn.dataset.ch2Step));
+    }));
+    drawCh2(0);
+
+    /* ========= CH 3: VECTOR COMBINATION + FOUR SUBSPACES ========= */
+    const ch3c1 = document.getElementById('ch3-c1'), ch3c2 = document.getElementById('ch3-c2');
+    function drawCh3() {
+      const c1 = Number(ch3c1.value), c2 = Number(ch3c2.value);
+      document.getElementById('ch3-c1-val').textContent = c1.toFixed(1);
+      document.getElementById('ch3-c2-val').textContent = c2.toFixed(1);
+      const v1 = [2,1], v2 = [-1,2];
+      const rx = c1*v1[0] + c2*v2[0], ry = c1*v1[1] + c2*v2[1];
+      const ox = 200, oy = 160, sc = 28;
+      document.getElementById('sim-ch3').innerHTML = `
+        <rect x="20" y="16" width="360" height="228" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <line x1="40" y1="${oy}" x2="360" y2="${oy}" stroke="#94A3B8" stroke-width="1.2"/>
+        <line x1="${ox}" y1="30" x2="${ox}" y2="230" stroke="#94A3B8" stroke-width="1.2"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox+c1*v1[0]*sc}" y2="${oy-c1*v1[1]*sc}" stroke="#DC2626" stroke-width="3"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox+c2*v2[0]*sc}" y2="${oy-c2*v2[1]*sc}" stroke="#2563EB" stroke-width="3"/>
+        <line x1="${ox+c1*v1[0]*sc}" y1="${oy-c1*v1[1]*sc}" x2="${ox+rx*sc}" y2="${oy-ry*sc}" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <line x1="${ox+c2*v2[0]*sc}" y1="${oy-c2*v2[1]*sc}" x2="${ox+rx*sc}" y2="${oy-ry*sc}" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox+rx*sc}" y2="${oy-ry*sc}" stroke="#7C3AED" stroke-width="3.6"/>
+        <circle cx="${ox+rx*sc}" cy="${oy-ry*sc}" r="5.5" fill="#7C3AED"/>
+        <text x="36" y="40" fill="#0F172A" font-size="11" font-family="JetBrains Mono" font-weight="600">w = c₁v₁ + c₂v₂</text>
+
+        <rect x="405" y="16" width="335" height="228" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="572" y="38" fill="#475569" font-size="11" font-family="JetBrains Mono" font-weight="600" text-anchor="middle">Four Fundamental Subspaces Map</text>
+        <rect x="428" y="56" width="120" height="76" rx="8" fill="rgba(220,38,38,0.1)" stroke="#DC2626" stroke-width="1.6"/>
+        <text x="488" y="92" fill="#0F172A" font-size="12" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">C(Aᵀ)</text>
+        <text x="488" y="110" fill="#DC2626" font-size="10" font-family="JetBrains Mono" text-anchor="middle">dim = r (2)</text>
+        <rect x="428" y="142" width="120" height="76" rx="8" fill="rgba(124,58,237,0.1)" stroke="#7C3AED" stroke-width="1.6"/>
+        <text x="488" y="178" fill="#0F172A" font-size="12" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">N(A)</text>
+        <text x="488" y="196" fill="#7C3AED" font-size="10" font-family="JetBrains Mono" text-anchor="middle">dim = n-r (1)</text>
+        <line x1="552" y1="94" x2="594" y2="94" stroke="#0F172A" stroke-width="2"/>
+        <polygon points="598,94 590,89 590,99" fill="#0F172A"/>
+        <text x="574" y="84" fill="#475569" font-size="10" font-family="JetBrains Mono" text-anchor="middle">A</text>
+        <rect x="600" y="56" width="120" height="76" rx="8" fill="rgba(37,99,235,0.1)" stroke="#2563EB" stroke-width="1.6"/>
+        <text x="660" y="92" fill="#0F172A" font-size="12" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">C(A)</text>
+        <text x="660" y="110" fill="#2563EB" font-size="10" font-family="JetBrains Mono" text-anchor="middle">dim = r (2)</text>
+        <rect x="600" y="142" width="120" height="76" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+        <text x="660" y="178" fill="#0F172A" font-size="12" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">N(Aᵀ)</text>
+        <text x="660" y="196" fill="#475569" font-size="10" font-family="JetBrains Mono" text-anchor="middle">dim = m-r (0)</text>
+      `;
+      document.getElementById('ch3-readout').innerHTML = `<span>Resultant w = [${rx.toFixed(2)}, ${ry.toFixed(2)}]ᵀ</span><span>C(Aᵀ) ⊥ N(A) in ℝ³ &nbsp;|&nbsp; C(A) ⊥ N(Aᵀ) in ℝ²</span>`;
+    }
+    ch3c1.addEventListener('input', drawCh3); ch3c2.addEventListener('input', drawCh3); drawCh3();
+
+    /* ========= CH 4: 2-LINK SPINDLE ARM + STRESS ELEMENT ========= */
+    const ch4t1 = document.getElementById('ch4-t1'), ch4t2 = document.getElementById('ch4-t2');
+    function drawCh4() {
+      const t1d = Number(ch4t1.value), t2d = Number(ch4t2.value);
+      document.getElementById('ch4-t1-val').textContent = `${t1d}°`; document.getElementById('ch4-t2-val').textContent = `${t2d}°`;
+      const t1 = t1d*Math.PI/180, t2 = t2d*Math.PI/180, bx = 175, by = 190, jx = bx+92*Math.cos(t1), jy = by-92*Math.sin(t1), ex = jx+76*Math.cos(t1+t2), ey = jy-76*Math.sin(t1+t2);
+      document.getElementById('sim-ch4').innerHTML = `
+        <rect x="20" y="16" width="380" height="218" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <line x1="55" y1="${by}" x2="365" y2="${by}" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="${bx}" y1="${by}" x2="${jx}" y2="${jy}" stroke="#2563EB" stroke-width="9" stroke-linecap="round"/>
+        <line x1="${jx}" y1="${jy}" x2="${ex}" y2="${ey}" stroke="#7C3AED" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="${bx}" cy="${by}" r="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+        <circle cx="${jx}" cy="${jy}" r="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/>
+        <circle cx="${ex}" cy="${ey}" r="6" fill="#2563EB"/>
+        <text x="36" y="38" fill="#475569" font-size="11" font-family="JetBrains Mono" font-weight="600">Spindle / 2-Link Arm (L₁=92, L₂=76)</text>
+
+        <rect x="425" y="16" width="315" height="218" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="582" y="38" fill="#475569" font-size="11" font-family="JetBrains Mono" font-weight="600" text-anchor="middle">Stress Element (Rotated θ₁ = ${t1d}°)</text>
+        <g transform="translate(582,134) rotate(${-t1d})">
+          <rect x="-36" y="-36" width="72" height="72" rx="4" fill="rgba(37,99,235,0.12)" stroke="#2563EB" stroke-width="2.5"/>
+          <line x1="36" y1="0" x2="72" y2="0" stroke="#DC2626" stroke-width="3"/><polygon points="78,0 68,-5 68,5" fill="#DC2626"/>
+          <line x1="-36" y1="0" x2="-72" y2="0" stroke="#DC2626" stroke-width="3"/><polygon points="-78,0 -68,-5 -68,5" fill="#DC2626"/>
+          <line x1="0" y1="-36" x2="0" y2="-66" stroke="#7C3AED" stroke-width="2.5"/><polygon points="0,-72 -5,-62 5,-62" fill="#7C3AED"/>
+          <line x1="0" y1="36" x2="0" y2="66" stroke="#7C3AED" stroke-width="2.5"/><polygon points="0,72 -5,62 5,62" fill="#7C3AED"/>
+          <text x="0" y="5" fill="#0F172A" font-size="11" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">σ'</text>
+        </g>
+      `;
+      document.getElementById('ch4-readout').innerHTML = `<span>End-Effector: (${(ex-bx).toFixed(1)}, ${(by-ey).toFixed(1)})</span><span>σ' = R(θ₁) · σ · R(θ₁)ᵀ</span>`;
+    }
+    ch4t1.addEventListener('input', drawCh4); ch4t2.addEventListener('input', drawCh4); drawCh4();
+
+    /* ========= CH 5: QUADRATIC LEAST SQUARES ========= */
+    const ch5Noise = document.getElementById('ch5-noise');
+    let errs = [-14, 11, -9, 15, -8, 12];
+    function drawCh5() {
+      const m = Number(ch5Noise.value); document.getElementById('ch5-noise-val').textContent = `${m.toFixed(1)}×`;
+      const xs = [1.5,2.5,3.5,4.5,5.5,6.5];
+      const trueY = x => 165 + 42*x - 5.5*x*x;
+      const ys = xs.map((x,i) => trueY(x) + errs[i]*m);
+      const px = x => 90 + (x-1)*98, py = y => 222 - (y-145)*1.65;
+      let d = '';
+      for (let i=0;i<=40;i++){ const x = 1.2 + i*0.14; d += (i===0?'M ':'L ')+`${px(x).toFixed(1)} ${py(trueY(x)).toFixed(1)} `; }
+      let els = `<rect x="20" y="12" width="720" height="226" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>`;
+      els += `<line x1="75" y1="220" x2="690" y2="220" stroke="#64748B" stroke-width="1.5"/><line x1="75" y1="24" x2="75" y2="220" stroke="#64748B" stroke-width="1.5"/>`;
+      els += `<path d="${d}" fill="none" stroke="#2563EB" stroke-width="3.2"/>`;
+      let sse = 0;
+      xs.forEach((x,i) => {
+        const yh = trueY(x); sse += (ys[i]-yh)*(ys[i]-yh);
+        els += `<line x1="${px(x)}" y1="${py(ys[i])}" x2="${px(x)}" y2="${py(yh)}" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>`;
+        els += `<circle cx="${px(x)}" cy="${py(ys[i])}" r="6" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2"/>`;
+      });
+      els += `<text x="90" y="34" fill="#0F172A" font-size="11" font-family="JetBrains Mono" font-weight="600">Torque τ (N·m) vs. Engine Speed ω (kRPM)</text>`;
+      document.getElementById('sim-ch5').innerHTML = els;
+      document.getElementById('ch5-readout').innerHTML = `<span>Model: τ(ω) = 165 + 42ω − 5.5ω²</span><span>SSE ||b − Ax̂||² = ${sse.toFixed(1)}</span>`;
+    }
+    ch5Noise.addEventListener('input', drawCh5);
+    document.getElementById('ch5-reseed').addEventListener('click', () => { errs = errs.map(() => (Math.random()-0.5)*36); drawCh5(); });
+    drawCh5();
+
+    /* ========= CH 6: COUPLED ROTOR MODES ========= */
+    let ch6Mode = 1, ch6Run = true, ch6T = 0;
+    function tickCh6() {
+      if (ch6Run) ch6T += 0.04;
+      const w = ch6Mode === 1 ? 1.0 : Math.sqrt(3), a = 28*Math.sin(w*ch6T);
+      const m1x = 240+a, m2x = 460+(ch6Mode===1?a:-a);
+      document.getElementById('sim-ch6').innerHTML = `
+        <rect x="20" y="14" width="720" height="192" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <line x1="65" y1="45" x2="65" y2="165" stroke="#0F172A" stroke-width="5"/>
+        <line x1="695" y1="45" x2="695" y2="165" stroke="#0F172A" stroke-width="5"/>
+        <line x1="240" y1="50" x2="240" y2="160" stroke="#94A3B8" stroke-dasharray="4 4"/>
+        <line x1="460" y1="50" x2="460" y2="160" stroke="#94A3B8" stroke-dasharray="4 4"/>
+        <path d="${springH(68,m1x-30,105,6,12)}" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <path d="${springH(m1x+30,m2x-30,105,6,12)}" fill="none" stroke="#DC2626" stroke-width="3"/>
+        <path d="${springH(m2x+30,692,105,6,12)}" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <rect x="${m1x-30}" y="72" width="60" height="66" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="${m1x}" y="110" fill="#0F172A" font-size="13" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">J₁</text>
+        <rect x="${m2x-30}" y="72" width="60" height="66" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+        <text x="${m2x}" y="110" fill="#0F172A" font-size="13" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">J₂</text>
+        <text x="380" y="190" fill="#475569" font-size="12" font-family="JetBrains Mono" font-weight="600" text-anchor="middle">${ch6Mode===1?'Mode 1: v₁ = [1, 1]ᵀ  (In-Phase, ω₁ = 1.00 rad/s)':'Mode 2: v₂ = [1, -1]ᵀ  (Out-of-Phase, ω₂ = 1.73 rad/s)'}</text>
+      `;
+      document.getElementById('ch6-readout').innerHTML = `<span>Eigenvalue λ = ${ch6Mode===1?'1.0':'3.0'}</span><span>Active Mode: ${ch6Mode===1?'Symmetric':'Antisymmetric'}</span>`;
+      requestAnimationFrame(tickCh6);
+    }
+    document.querySelectorAll('[data-ch6-mode]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-ch6-mode]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); ch6Mode = Number(b.dataset.ch6Mode); }));
+    document.getElementById('ch6-toggle').addEventListener('click', e => { ch6Run = !ch6Run; e.target.textContent = ch6Run?'Pause':'Resume'; });
+    requestAnimationFrame(tickCh6);
+
+    /* ========= CH 7: COLUMN BUCKLING & ENERGY BOWL ========= */
+    const ch7P = document.getElementById('ch7-p');
+    function drawCh7() {
+      const r = Number(ch7P.value); document.getElementById('ch7-p-val').textContent = r.toFixed(2);
+      const buck = r >= 1.0, col = buck ? '#DC2626' : '#7C3AED', bow = buck ? 38+(r-1)*140 : r*6;
+      let d = ''; for (let i=-80;i<=80;i+=4){ const xn=i/80, y=150-(1-r)*xn*xn*75; d += (i===-80?'M ':'L ')+`${(560+i*1.45).toFixed(1)} ${y.toFixed(1)} `; }
+      document.getElementById('sim-ch7').innerHTML = `
+        <rect x="20" y="18" width="350" height="214" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <line x1="150" y1="208" x2="240" y2="208" stroke="#0F172A" stroke-width="5"/>
+        <path d="M 195 208 Q ${195+bow} 136 195 66" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round"/>
+        <line x1="195" y1="28" x2="195" y2="58" stroke="#2563EB" stroke-width="4"/>
+        <polygon points="195,64 188,52 202,52" fill="#2563EB"/>
+        <text x="232" y="42" fill="#2563EB" font-size="11" font-family="JetBrains Mono" font-weight="700">P</text>
+        <text x="38" y="40" fill="${col}" font-size="11" font-family="JetBrains Mono" font-weight="700">${buck?'BUCKLED (Not SPD)':'STABLE (SPD: K = LLᵀ)'}</text>
+
+        <rect x="395" y="18" width="345" height="214" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <line x1="435" y1="150" x2="695" y2="150" stroke="#94A3B8" stroke-width="1.2"/>
+        <path d="${d}" fill="none" stroke="${col}" stroke-width="3.5"/>
+        <circle cx="560" cy="150" r="6" fill="#2563EB"/>
+        <text x="568" y="40" fill="#475569" font-size="11" font-family="JetBrains Mono" font-weight="600" text-anchor="middle">Strain Energy U(x) = ½xᵀ(Kₑ - PK₉)x</text>
+      `;
+      document.getElementById('ch7-readout').innerHTML = `<span>Smallest Eigenvalue λₘᵢₙ = ${(1-r).toFixed(2)}</span><span>${buck?'Instability / Buckling Triggered':'Positive Definite Convex Bowl'}</span>`;
+    }
+    ch7P.addEventListener('input', drawCh7); drawCh7();
+
+    /* ========= CH 8: SVD DENOISING ========= */
+    const noise = Array.from({length:60}, (_,i) => Math.sin(i*1.9)*0.45 + Math.cos(i*3.1)*0.35);
+    function drawCh8(rank) {
+      let dRaw = '', dClean = '';
+      for (let i=0;i<60;i++){
+        const t=i/59*Math.PI*4, m1=Math.sin(t), m2=m1+0.32*Math.sin(2.5*t), raw=m2+noise[i];
+        const val = rank===1?m1:rank===2?m2:raw;
+        dRaw += (i===0?'M ':'L ')+`${(55+i*11).toFixed(1)} ${(122-raw*50).toFixed(1)} `;
+        dClean += (i===0?'M ':'L ')+`${(55+i*11).toFixed(1)} ${(122-val*50).toFixed(1)} `;
+      }
+      const strokeCol = rank==='full'?'#DC2626':'#7C3AED';
+      document.getElementById('sim-ch8').innerHTML = `
+        <rect x="20" y="12" width="720" height="216" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <line x1="45" y1="122" x2="720" y2="122" stroke="#94A3B8" stroke-width="1.2"/>
+        ${rank!=='full'?`<path d="${dRaw}" fill="none" stroke="#DC2626" stroke-opacity="0.35" stroke-width="1.7"/>`:''}
+        <path d="${dClean}" fill="none" stroke="${strokeCol}" stroke-width="3.2" stroke-linejoin="round"/>
+        <text x="55" y="34" fill="${strokeCol}" font-size="12" font-family="JetBrains Mono" font-weight="700">${rank===1?'Rank-1 Reconstruction: σ₁u₁v₁ᵀ':rank===2?'Rank-2 Reconstruction: σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ':'Full Raw Noisy Sensor Signal (A = UΣVᵀ)'}</text>
+      `;
+      document.getElementById('ch8-energy').textContent = rank===1?'Energy retained: 78.4% (Primary Mode)':rank===2?'Energy retained: 96.8% (Optimal Denoised)':'Energy retained: 100.0% (Includes Noise)';
+    }
+    document.querySelectorAll('[data-ch8-rank]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-ch8-rank]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); const r = b.dataset.ch8Rank; drawCh8(r==='full'?'full':Number(r)); }));
+    drawCh8(1);
+
+    navigateTo(location.hash || '#overview', false);
+  </script>
+</body>
+</html>
